@@ -1,0 +1,29 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"useDefineForClassFields": true,
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"skipLibCheck": true,
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"isolatedModules": true,
+		"moduleDetection": "force",
+		"noEmit": true,
+		"jsx": "react-jsx",
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true,
+		"paths": {
+			"n44-ui-core": ["./n44-ui-core/src/index.ts"],
+			"n44-ui-core/*": ["./n44-ui-core/src/*"],
+			"n44-ui-fluent": ["./n44-ui-fluent/src/index.ts"],
+			"n44-ui-fluent/*": ["./n44-ui-fluent/src/*"],
+			"n44-ui-mui": ["./n44-ui-mui/src/index.ts"],
+			"n44-ui-mui/*": ["./n44-ui-mui/src/*"]
+		}
+	},
+	"include": ["n44-ui-core", "n44-ui-fluent", "n44-ui-mui", "vite.config.ts"]
+}

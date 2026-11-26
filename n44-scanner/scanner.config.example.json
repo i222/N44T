@@ -1,0 +1,58 @@
+{
+  "full_hash_threshold_mb": 100,
+  "ignore_smaller_than_bytes": 0,
+  "ignore_larger_than_bytes": null,
+  "exclude_paths": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/target/**",
+    "**/Library/Caches/**"
+  ],
+  "exclude_patterns": [
+    ".DS_Store",
+    "._*",
+    ".localized",
+    "Thumbs.db",
+    "desktop.ini",
+    "*.tmp",
+    "*.log",
+    "*.swp",
+    "*.swo",
+    "*~"
+  ],
+  "exif": null,
+  "track": null,
+  "audio": null,
+  "pdf": null,
+  "png_text": null,
+  "info_rules": {
+    "case_sensitive": false,
+    "match_mode": "all",
+    "rules": [
+      {
+        "path_any": ["**/viber*/**", "**/ViberDownloads/**"],
+        "set": {
+          "source": ["viber"],
+          "tags": ["messenger"]
+        }
+      },
+      {
+        "path_any": ["**/Telegram*/**", "**/Telegram Desktop/**"],
+        "set": {
+          "source": ["telegram"],
+          "tags": ["messenger"]
+        }
+      },
+      {
+        "path_any": ["**/Screenshots/**"],
+        "file_name_any": ["Screenshot*"],
+        "extensions": ["png", "jpg", "jpeg", "heic", "webp"],
+        "media_types": ["Image"],
+        "set": {
+          "source": ["screenshot"],
+          "tags": ["screenshot"]
+        }
+      }
+    ]
+  }
+}

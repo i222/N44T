@@ -1,0 +1,57 @@
+---
+description: Core project rules and stack constraints for n44-app
+alwaysApply: true
+---
+
+# Project Standards (n44-app)
+
+## LLM Packed Rules
+`P0`: when copying files, copy existing bytes/path exactly — do not regenerate; same-language replies; if keyboard layout looks wrong (Rus/Eng), normalize full text, show it, confirm, then proceed; ask explicit confirmation before substantial/risky/ambiguous changes; never commit secrets; do not change API/data contracts (JSONL, DB schema, Tauri command payloads) without explicit confirmation; verify patterns against current package versions; React 18 only (no React 19 APIs until approved); active UI kit is **MUI** (`n44-ui-mui`) — new UI work goes there; **Fluent UI (`n44-ui-fluent`) is frozen** — do not edit unless the user explicitly asks; no new Tailwind; UI talks to backend only via a thin service/IPC layer wrapping Tauri `invoke`/events — no direct `invoke` from presentational components; app copy may be RU or EN as requested — keep it polished and natural; **living area docs** (`docs/<area>.md`, e.g. `main-view.md`) in **English**; other docs (`changes`, `plan`, architecture) may be RU or EN. `P1`: keep decisions concise; comments only where needed; prefer standard/library-native solutions; change only task-related files; justify new dependencies; prefer atomic rename/move for filename-only changes; format-on-save; lint touched files, fix meaningful issues, confirm before acting on low-value lint. `P2`: concise docs for exported functions/types when useful; change summaries in `docs/changes.md` (newest first, title + description, no code snippets); deferred cleanup in `docs/tech-debt.md`; area UX/behavior truth in living docs (`docs/main-view.md` etc.) — see rule living-docs.
+
+## Main Stack (target)
+- Desktop shell: **Tauri 2**
+- TypeScript / React `^18` + React DOM `^18` + **Vite**
+- UI (active): **MUI** (`n44-ui-mui`) + `@mui/icons-material`
+- UI (frozen): **Fluent UI React v9** (`n44-ui-fluent`, `@fluentui/react-components`) — do not touch unless explicitly requested
+- Lists: **TanStack Virtual** v3
+- Domain: Rust workspace — `n44-scanner`, `n44-db`, `n44-core`, `n44-app`
+- DB: SQLite (via Rust)
+- Lint/format TS: Biome (`biome.jsonc`) + dprint (`dprint.jsonc`)
+- Lint/format Rust: clippy + rustfmt (align with scanner configs when present)
+
+## Priority legend
+`P0` = must-follow · `P1` = important default · `P2` = best-effort
+
+### Communication
+- [P0] Copy files exactly; do not recreate contents.
+- [P0] Reply in the same language as the user request.
+- [P0] Wrong keyboard layout → normalize → show → confirm → proceed.
+- [P0] Substantial / risky / ambiguous → pause for explicit instructions.
+- [P1] Decisions concise, explicit, unambiguous.
+
+### Safety and Scope
+- [P0] Never commit secrets (`.env`, tokens, keys, credentials).
+- [P0] Do not change contracts without explicit confirmation (scanner JSONL doc, DB schema, IPC payloads).
+- [P0] Do not edit the external scanner tree / its JSONL contract unless asked; copy needed code into this repo’s `n44-scanner/`.
+- [P1] Prefer standard solutions; custom only with clear benefit.
+- [P1] Change only task-related files; justify new dependencies.
+- [P1] Filename/path-only changes → atomic rename/move when tooling allows.
+
+### Documentation
+- [P1] Comments for non-obvious logic, key decisions, edge cases only.
+- [P1] Area tasks: read living doc first (rule `living-docs`); update it after behavior/layout ship; prefer it over broad explore; living docs in **English**.
+- [P2] Concise docs for exported functions/types when useful.
+- [P2] High-level ideas → `docs/improvements.md`; changes → `docs/changes.md`; debt → `docs/tech-debt.md`; living area truth → `docs/<area>.md` (EN).
+
+### Stack and UI
+- [P0] React 18-compatible patterns only.
+- [P0] New/refactored UI → **MUI** (`n44-ui-mui`). **Fluent UI (`n44-ui-fluent`) frozen** — no edits unless the user explicitly asks. No new Tailwind.
+- [P0] Desktop-first, compact density (~32px list rows).
+- [P0] Route IPC through a service layer; presentational UI does not call Tauri directly.
+- [P0] One open `.sqlite` session; sidecar exclusive lock beside DB; volume online (refresh on button in v1) drives instance/AFile online.
+- [P0] UI copy v1: Russian. Platforms: macOS + Windows from the start.
+- [P0] Instance dedup: `volume_uuid` + path + filename with extension; list name fallback: first instance; volume display: `label`.
+
+### Quality Gate
+- [P1] Format-on-save; Biome lint + dprint format for TS; clippy/rustfmt for Rust.
+- [P1] After edits, lint touched files; fix meaningful issues; confirm on low-value warnings.

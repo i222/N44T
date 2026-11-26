@@ -1,0 +1,17 @@
+{
+	"name": "n44-ui-fluent",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@fluentui/react-components": "^9.72.3",
+		"@fluentui/react-icons": "^2.0.311",
+		"@tanstack/react-virtual": "^3.13.12",
+		"n44-ui-core": "*",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1"
+	}
+}

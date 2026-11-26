@@ -1,0 +1,36 @@
+# Rust
+/target/
+**/target/
+
+# Node / frontend
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+/n44-app/gen/
+/tmp/
+
+# Scanner outputs and local scanner configuration
+/scan-*.jsonl
+/n44-scanner/scan-*.jsonl
+/n44-scanner/scanner.config.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.history/
+.github/
+
+# App runtime
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.lock
+
+# Env / secrets
+.env
+.env.*
+!.env.example

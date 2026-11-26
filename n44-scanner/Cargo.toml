@@ -1,0 +1,34 @@
+[package]
+name = "n44-scanner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Filesystem scanner producing ScanRecord stream (no DB / UI)"
+
+[lib]
+name = "n44_scanner"
+path = "src/lib.rs"
+
+[[bin]]
+name = "n44-scanner"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+blake3 = "1"
+chrono = { version = "0.4.45", features = ["clock"] }
+clap = { version = "4", features = ["derive"] }
+globset = "0.4"
+lofty = "0.24.0"
+# PDF Info + page_count; default features unused for metadata-only path.
+lopdf = { version = "0.44", default-features = false }
+nom-exif = { version = "3.6.1", features = ["serde"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+walkdir = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+xattr = "1"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }

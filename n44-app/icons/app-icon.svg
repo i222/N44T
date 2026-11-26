@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">N44 application icon</title>
+  <desc id="desc">A gradient N on a dark navy background.</desc>
+  <defs>
+    <linearGradient id="background" x1="72" y1="48" x2="952" y2="976" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1023"/>
+      <stop offset="0.58" stop-color="#171B3D"/>
+      <stop offset="1" stop-color="#24204B"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="300" y1="286" x2="724" y2="738" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6FF91"/>
+      <stop offset="0.48" stop-color="#72E6D0"/>
+      <stop offset="1" stop-color="#8E82FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="224" fill="url(#background)"/>
+  <path d="M300 286H402L648 584V286H724V738H626L376 438V738H300V286Z" fill="url(#letter)"/>
+</svg>

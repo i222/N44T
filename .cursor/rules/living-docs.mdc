@@ -1,0 +1,40 @@
+---
+description: Living docs — read first, keep short, English; saves explore tokens
+alwaysApply: true
+---
+
+# Living docs (tokens)
+
+Living docs under `docs/` are the **current truth** for a product area (layout, modes, behavior, file map, scope). Not a changelog and not a plan draft.
+
+**Language:** write living docs in **English** (denser for the agent, aligns with code). UI copy stays Russian (v1). `docs/changes.md` and local historical material may stay RU or EN for humans.
+
+## Map (extend when a doc appears)
+
+| Area | Living doc | Read first when |
+| :--- | :--- | :--- |
+| MUI main screen | [`docs/main-view.md`](../../docs/main-view.md) | MainScreen / toolbar / list / tree / side panel / footer / filters-hide |
+| (other areas) | `docs/<area>.md` | when the file exists |
+
+If the file is missing: use targeted code and current docs; **create** the living doc after first ship — do not invent it early.
+
+## Use (save tokens)
+
+1. Known area → **read the living doc first** (then at most a few paths from its file map).
+2. Do **not** broad-explore the UI for facts already in the doc.
+3. Read code only when the doc is thin or you suspect drift.
+4. Historical plans are local archive material; after status “done”, the living doc is the source of truth.
+
+## Maintain
+
+1. After ship or UX/layout/behavior change → **update** the living doc in the same change (or immediately after).
+2. Also add a short entry to `docs/changes.md` (newest first, no snippets).
+3. Keep the living doc **short**: decisions, behavior, limits, key file paths. No long code dumps; link out for API/contracts.
+4. Doc ↔ code drift → fix doc or code for the task; do not leave stale decisions.
+5. Deferred → `docs/tech-debt.md`; ideas → `docs/improvements.md`; do not bloat the living doc.
+
+## Do not
+
+- Paste the whole plan into the living doc — current decisions only.
+- Duplicate stable docs (`data-architecture`, scanner) — link them.
+- Create a living doc before the area is implemented.
