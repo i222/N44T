@@ -1,0 +1,41 @@
+{
+	"name": "n44-app",
+	"private": true,
+	"version": "2026.01.00",
+	"description": "Local desktop file catalog built with Tauri, React, and Rust",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/i222/N44T.git"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=20",
+		"npm": ">=10"
+	},
+	"workspaces": [
+		"n44-ui-core",
+		"n44-ui-fluent",
+		"n44-ui-mui"
+	],
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"preview": "vite preview",
+		"tauri": "tauri",
+		"lint": "biome check n44-ui-core n44-ui-fluent n44-ui-mui",
+		"format": "dprint fmt",
+		"format:check": "dprint check"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.9",
+		"@tauri-apps/cli": "^2",
+		"@types/node": "^22.10.5",
+		"@types/react": "^18.3.18",
+		"@types/react-dom": "^18.3.5",
+		"@vitejs/plugin-react": "^4.3.4",
+		"dprint": "0.65.0",
+		"typescript": "~5.7.2",
+		"vite": "^6.0.7"
+	}
+}
